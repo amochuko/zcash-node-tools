@@ -1,12 +1,13 @@
 {
   "extends": "@znt/typescript-config/base.json",
+  "include": ["src"],
   "compilerOptions": {
     "target": "esnext", // Compile to a modern ECMAScript version that supports ES modules
     "module": "esnext", // Use ES module syntax for module code generation
     "moduleResolution": "node", // Use Node.js style module resolution
     "esModuleInterop": true, // Enables default imports from modules with no default export
-    "outDir": "./dist", // Output directory for compiled files
-
+    "outDir": "dist", // Output directory for compiled files
+    "rootDir": "src",
     // Other Outputs
     "sourceMap": true,
     "declaration": true,
