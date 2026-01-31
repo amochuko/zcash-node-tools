@@ -1,0 +1,19 @@
+{
+  "name": "@znt/types",
+  "version": "0.0.1",
+  "description": "Provides types for the app",
+  "exports": {
+    "types": "./dist/index.d.js",
+    "default": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "build": "rm -rf dist/ && tsc -p tsconfig.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
