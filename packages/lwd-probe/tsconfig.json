@@ -1,4 +1,5 @@
 {
+  "extends": "@znt/typescript-config/base.json",
   "compilerOptions": {
     "target": "esnext", // Compile to a modern ECMAScript version that supports ES modules
     "module": "esnext", // Use ES module syntax for module code generation
