@@ -18,7 +18,7 @@ export async function registerCommands() {
           options: [
             {
               name: "endpoint",
-              description: "IP:PORT (e.gd 1.2.3.4:9067)",
+              description: "IP_ADDRESS:PORT_NUMBER (e.g: 1.2.3.4:9067)",
               type: 3,
               required: true,
             },
