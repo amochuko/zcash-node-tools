@@ -1,10 +1,10 @@
 import dotEnv from "dotenv";
-import { validateEnv } from "./utils";
+import { validateEnvToken } from "./utils";
 
 dotEnv.config();
 
 export const appConfig = {
-  DISCORD_TOKEN: validateEnv("DISCORD_TOKEN"),
-  DISCORD_CLIENT_ID: validateEnv("DISCORD_CLIENT_ID"),
-  DISCORD_GUILD_ID: validateEnv("DISCORD_GUILD_ID"),
+  DISCORD_TOKEN: validateEnvToken("DISCORD_TOKEN"),
+  DISCORD_CLIENT_ID: validateEnvToken("DISCORD_CLIENT_ID"),
+  DISCORD_GUILD_ID: validateEnvToken("DISCORD_GUILD_ID"),
 };
