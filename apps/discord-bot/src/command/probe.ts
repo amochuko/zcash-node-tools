@@ -19,8 +19,8 @@ export async function probeCommand(i: ChatInputCommandInteraction) {
       `* Endpoint: \`${endpoint}\``,
       `* Chain Tip: **${result.height}**`,
       `* Network: **${result.network}**`,
-      `* latencyMs: \`${result.grpc?.latencyMs}\``,
-      `* donationAddress: \`${result.donationAddress}\``,
+      `* LatencyMs: \`${result.grpc?.latencyMs}\``,
+      `* DonationAddress: \`${result.donationAddress}\``,
       `* Timestamp: \`${result.serverTime}\``,
     ];
 
