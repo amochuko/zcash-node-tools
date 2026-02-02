@@ -2,12 +2,12 @@
   "name": "@znt/discord-bot",
   "version": "0.0.1",
   "description": "",
-  "main": "src/server.ts",
+  "main": "src/index.ts",
   "scripts": {
     "clean": "rm -rf ./dist",
     "build": "npm run clean && tsc",
-    "start": "npm run build && node dist/server.js",
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
+    "start": "npm run build && node dist/index.js",
+    "dev": "tsx watch src/index.ts",
     "test": "vitest",
     "profiler": "NODE_ENV=production node --prof dist/main.js",
     "lint": "npx eslint .",
@@ -22,7 +22,7 @@
     "discord.js": "^14.25.1"
   },
   "devDependencies": {
-    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.2"
   }
 }
