@@ -20,7 +20,8 @@ export async function probeCommand(i: ChatInputCommandInteraction) {
       `* Chain Tip: **${result.height}**`,
       `* Network: **${result.network}**`,
       `* latencyMs: \`${result.grpc?.latencyMs}\``,
-      `* Server time: \`${result.grpc?.latencyMs}\``,
+      `* donationAddress: \`${result.donationAddress}\``,
+      `* Timestamp: \`${result.serverTime}\``,
     ];
 
     await i.editReply(lines.join("\n"));

@@ -44,6 +44,7 @@ export type LwdProbeResult = {
   serverTime?: string;
   vendor?: string;
   zcashdSubversion?: string;
+  donationAddress?: string;
   grpc?: {
     tls: boolean;
     latencyMs: number;
@@ -139,6 +140,7 @@ export async function probeLwd(
       zcashdSubversion: lightdInfo.zcashdSubversion,
       height,
       network: lightdInfo.chainName === "main" ? "mainnet" : "testnet",
+      donationAddress: lightdInfo.donationAddress,
       grpc: {
         tls: false,
         latencyMs: Math.round(perfHook.performance.now() - start),
