@@ -2,6 +2,7 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import path from "node:path";
 import perfHook from "node:perf_hooks";
+import { rpc } from "./utils";
 
 const PROTO_PATH = path.join(
   __dirname,
@@ -12,8 +13,25 @@ const PROTO_PATH = path.join(
   "service.proto",
 );
 
-type GetLatestBlockReponse = {
-  height: number | string;
+type GetLightWalletDReponse = {
+  version: string;
+  vendor: string;
+  taddrSupport: boolean;
+  chainName: string;
+  saplingActivationHeight: string;
+  consensusBranchId: string;
+  blockHeight: string;
+  gitCommit: string;
+  branch: string;
+  buildDate: string;
+  buildUser: string;
+  estimatedHeight: string;
+  zcashdBuild: string;
+  zcashdSubversion: string;
+  donationAddress: string;
+  upgradeName: string;
+  upgradeHeight: string;
+  lightwalletProtocolVersion: string;
 };
 
 export type LwdProbeResult = {
@@ -22,6 +40,10 @@ export type LwdProbeResult = {
   network?: "mainnet" | "testnet";
   height?: number;
   lag?: number;
+  version?: string;
+  serverTime?: string;
+  vendor?: string;
+  zcashdSubversion?: string;
   grpc?: {
     tls: boolean;
     latencyMs: number;
@@ -65,28 +87,38 @@ export async function probeLwd(
 
     const start = perfHook.performance.now();
 
-    const response: GetLatestBlockReponse = await new Promise(
-      (resolve, reject) => {
-        const deadline = new Date(Date.now() + timeoutMs);
+    const getLightdInfo = rpc<GetLightWalletDReponse>({
+      client,
+      method: "GetLightdInfo",
+      params: {},
+      timeoutMs,
+    });
 
-        client.GetLatestBlock(
-          {},
-          { deadline },
-          (err: grpc.ServiceError | null, res: GetLatestBlockReponse) => {
-            if (err) {
-              reject(err);
-            } else {
-              resolve(res);
-            }
-          },
-        );
-      },
+    const getBlockInfo = getLightdInfo.then((info) =>
+      rpc<{
+        vtx: any[];
+        height: string;
+        time: number;
+        [index: string]: any;
+      }>({
+        client,
+        method: "GetBlock",
+        params: {
+          height: BigInt(info.blockHeight),
+        },
+        timeoutMs,
+      }),
     );
 
+    const [lightdInfo, blockInfo] = await Promise.all([
+      getLightdInfo,
+      getBlockInfo,
+    ]);
+
     const height =
-      typeof response.height === "string"
-        ? parseInt(response.height, 10)
-        : response.height;
+      typeof blockInfo.height === "string"
+        ? parseInt(blockInfo.height, 10)
+        : blockInfo.height;
 
     if (!Number.isFinite(height)) {
       return {
@@ -96,10 +128,17 @@ export async function probeLwd(
       };
     }
 
+    const date = new Date(blockInfo.time * 1_000);
+
     return {
       ok: true,
       endpoint,
+      version: lightdInfo.version,
+      serverTime: date.toString(),
+      vendor: lightdInfo.vendor,
+      zcashdSubversion: lightdInfo.zcashdSubversion,
       height,
+      network: lightdInfo.chainName === "main" ? "mainnet" : "testnet",
       grpc: {
         tls: false,
         latencyMs: Math.round(perfHook.performance.now() - start),
