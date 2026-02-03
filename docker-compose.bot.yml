@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  discord-bot:
+    container_name: zcash-discord-probe
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID}
+      LOG_LEVEL: info
+    networks:
+      - docker_default
+
+networks:
+  docker_default:
+    external: true
