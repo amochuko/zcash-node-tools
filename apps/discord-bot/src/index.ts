@@ -36,6 +36,4 @@ client.on("interactionCreate", async (interaction) => {
   }
 });
 
-client.login(appConfig.DISCORD_TOKEN).then(async () => {
-  // await registerCommands();
-});
+client.login(appConfig.DISCORD_TOKEN)
