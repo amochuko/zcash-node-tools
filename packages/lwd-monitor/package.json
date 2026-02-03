@@ -18,6 +18,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@znt/typescript-config": "*"
+    "@znt/typescript-config": "*",
+    "@znt/lwd-probe": "*"
   }
 }
