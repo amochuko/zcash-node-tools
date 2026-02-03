@@ -1,0 +1,24 @@
+{
+  "name": "@znt/lwd-monitor",
+  "version": "0.0.1",
+  "description": "",
+  "exports": {
+    "types": "./dist/index.d.js",
+    "default": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "build": "rm -rf dist/ && tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@znt/typescript-config": "*",
+    "@znt/lwd-probe": "*"
+  }
+}
