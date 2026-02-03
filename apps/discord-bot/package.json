@@ -18,6 +18,7 @@
   "license": "MIT",
   "dependencies": {
     "@znt/lwd-probe": "*",
+    "@znt/lwd-monitor": "*",
     "@znt/typescript-config": "*",
     "discord.js": "^14.25.1"
   },
