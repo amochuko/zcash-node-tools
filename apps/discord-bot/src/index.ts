@@ -8,6 +8,7 @@ import { MonitorRegistry } from "./monitor-registry";
 
 const registry = new MonitorRegistry();
 const monitorCmd = monitorCommand(registry);
+const probeCmd = probeCommand();
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds],
@@ -20,7 +21,7 @@ client.once("clientReady", async () => {
     appConfig.DISCORD_CLIENT_ID,
     appConfig.DISCORD_GUILD_ID,
     appConfig.DISCORD_TOKEN,
-    [monitorCmd],
+    [monitorCmd, probeCmd],
   );
 });
 
@@ -28,7 +29,7 @@ client.on("interactionCreate", async (interaction) => {
   if (!interaction.isChatInputCommand()) return;
 
   if (interaction.commandName === "probe") {
-    await probeCommand(interaction);
+    await probeCmd.execute(interaction);
   }
 
   if (interaction.commandName === "monitor") {
@@ -36,4 +37,4 @@ client.on("interactionCreate", async (interaction) => {
   }
 });
 
-client.login(appConfig.DISCORD_TOKEN)
+client.login(appConfig.DISCORD_TOKEN);
