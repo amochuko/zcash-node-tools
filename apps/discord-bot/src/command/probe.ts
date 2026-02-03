@@ -1,31 +1,45 @@
 import { probeLwd } from "@znt/lwd-probe";
-import { ChatInputCommandInteraction } from "discord.js";
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 
-export async function probeCommand(i: ChatInputCommandInteraction) {
-  const endpoint = i.options.getString("endpoint", true);
-  await i.deferReply({ ephemeral: true });
+export function probeCommand() {
+  return {
+    data: new SlashCommandBuilder()
+      .setName("probe")
+      .setDescription("Probe a Zcash Lightwalletd endpoint")
+      .addStringOption((opts) =>
+        opts
+          .setName("endpoint")
+          .setDescription("IP_ADDRESS:PORT_NUMBER (e.g: 1.2.3.4:9067)")
+          .setRequired(true),
+      ),
+    execute: async (i: ChatInputCommandInteraction) => {
+      const endpoint = i.options.getString("endpoint", true);
 
-  try {
-    const result = await probeLwd(endpoint);
+      await i.deferReply({ ephemeral: true });
 
-    if (!result.ok) {
-      await i.editReply(`**Probe failed**\n\`${result.error}\``);
+      try {
+        const result = await probeLwd(endpoint);
 
-      return;
-    }
+        if (!result.ok) {
+          await i.editReply(`**Probe failed**\n\`${result.error}\``);
 
-    const lines = [
-      `✅ **Lightwalletd reachable**`,
-      `* Endpoint: \`${endpoint}\``,
-      `* Chain Tip: **${result.height}**`,
-      `* Network: **${result.network}**`,
-      `* LatencyMs: \`${result.grpc?.latencyMs}\``,
-      `* DonationAddress: \`${result.donationAddress}\``,
-      `* Timestamp: \`${result.serverTime}\``,
-    ];
+          return;
+        }
 
-    await i.editReply(lines.join("\n"));
-  } catch (err: any) {
-    await i.editReply(`❌ Unexpected error: \`${err.message ?? err}\``);
-  }
+        const lines = [
+          `✅ **Lightwalletd reachable**`,
+          `* Endpoint: \`${endpoint}\``,
+          `* Chain Tip: **${result.height}**`,
+          `* Network: **${result.network}**`,
+          `* LatencyMs: \`${result.grpc?.latencyMs}\``,
+          `* DonationAddress: \`${result.donationAddress}\``,
+          `* Timestamp: \`${result.serverTime}\``,
+        ];
+
+        await i.editReply(lines.join("\n"));
+      } catch (err: any) {
+        await i.editReply(`❌ Unexpected error: \`${err.message ?? err}\``);
+      }
+    },
+  };
 }
