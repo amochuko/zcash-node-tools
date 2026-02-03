@@ -1,5 +1,4 @@
 import { Client, GatewayIntentBits } from "discord.js";
-// import { registerCommands } from "./command/indext";
 import { monitorCommand } from "./command/monitor";
 import { probeCommand } from "./command/probe";
 import { registerCommands } from "./command/register-cmd";
